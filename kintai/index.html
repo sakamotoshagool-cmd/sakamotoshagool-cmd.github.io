@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHAGOOL 勤怠</title>
+<meta name="apple-mobile-web-app-title" content="SHAGOOL 勤怠">
+<meta name="application-name" content="SHAGOOL 勤怠">
+<meta name="theme-color" content="#1f2328">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="manifest" href="manifest.json">
+<style>
+html,body{margin:0;height:100%;background:#1f2328;color:#fff;font-family:system-ui,-apple-system,"Hiragino Sans",sans-serif}
+.w{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;box-sizing:border-box}
+img{width:120px;height:120px;border-radius:24px}
+p{margin:0 0 10px;font-size:14px;line-height:1.6;opacity:.9}
+.btn{display:block;background:#fff;color:#1f2328;font-weight:700;font-size:16px;text-decoration:none;padding:14px 20px;border-radius:12px;margin:10px auto 22px;max-width:320px}
+.how{max-width:340px;margin:0 auto;text-align:left;background:rgba(255,255,255,.07);border-radius:12px;padding:14px 16px}
+.how b{display:block;margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="w">
+<img src="icon-192.png" alt="SHAGOOL">
+<div id="open" style="display:none"><p>勤怠アプリを開いています…</p></div>
+<div id="setup" style="display:none">
+<h1 style="font-size:20px;margin:0 0 6px">SHAGOOL 勤怠</h1>
+<a class="btn" href="https://script.google.com/macros/s/AKfycby1GrPbgwQ9xsZ08KxTRO2lbsmngcOi5KrYZ03XQBu1t3PYm9zGHIGuxJLlz9ZdiVgO/exec" id="go">勤怠アプリを開く</a>
+<div class="how">
+<b>ホーム画面にアイコンを追加する方法</b>
+<p><b>iPhone（Safari）</b><br>下の共有ボタン（□に↑）→「ホーム画面に追加」→「追加」</p>
+<p><b>Android（Chrome）</b><br>右上の︙ →「ホーム画面に追加」→「追加」</p>
+<p>次からはホーム画面のアイコンをタップするだけで開けます。</p>
+</div>
+</div>
+</div>
+<script>
+(function(){
+  var url = document.getElementById('go').href;
+  if (/[?&]go=1/.test(location.search)) {
+    document.getElementById('open').style.display = '';
+    location.replace(url);
+    return;
+  }
+  document.getElementById('setup').style.display = '';
+  try { history.replaceState(null, '', location.pathname + '?go=1'); } catch (e) {}
+})();
+</script>
+</body>
+</html>

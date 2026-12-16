@@ -1,0 +1,14 @@
+{
+  "name": "SHAGOOL 勤怠",
+  "short_name": "SHAGOOL勤怠",
+  "start_url": "./?go=1",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#1f2328",
+  "theme_color": "#1f2328",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
